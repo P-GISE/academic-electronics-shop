@@ -8,7 +8,9 @@
 
 [PR #7](https://github.com/P-GISE/academic-electronics-shop/pull/7)의 보호 경로 변경을 별도 검토한 뒤 [`7d2587e`](https://github.com/P-GISE/academic-electronics-shop/commit/7d2587ea976f3b2a7c72ee53ce15143fc640d245)를 초기 승격했다. 실제 SHA·이미지·health와 독립 읽기 전용 21개 검사를 확인했다. 이어 정확 CI run을 지정한 [GitHub 수동 이벤트 배포 #40817734848](https://github.com/P-GISE/academic-electronics-shop/actions/runs/40817734848)가 성공했고 동일 배포의 영수증을 확인했다.
 
-그 뒤 이 사이트의 배포 polling timer만 disable 및 stop했다. timer는 disabled/inactive, 배포 service는 inactive/최근 종료 0이다. 다른 서비스와 별도 백업 작업은 변경하지 않았다. **timer 해제 후 새 PR이 자동으로 새 이미지를 배포하는 경로는 아직 검증 전**이다. 이 문서 PR은 실제 운영 설명을 갱신하는 변경이며 자동 배포 결과는 병합 후 관측해야 한다.
+그 뒤 이 사이트의 배포 polling timer만 disable 및 stop했다. timer는 disabled/inactive, 배포 service는 inactive/최근 종료 0이다. 다른 서비스와 별도 백업 작업은 변경하지 않았다. 이후 [자동 배포 실행 44238106876](https://github.com/P-GISE/academic-electronics-shop/actions/runs/44238106876)가 성공했다. 2026-12-13 재점검 때 운영 영수증의 커밋 `be35fcc`와 CI 실행 `44237980782`, 실행 이미지 `54e620ccf6ae`가 일치했다.
+
+운영 배포 전에는 디스크 여유 5 GiB와 가용 메모리 512 MiB 이상을 확인한다. 배포 후에는 `/healthz`와 공개 첫 화면을 각각 확인하고 브라우저의 정적 자산 요청도 점검한다. 정상 응답과 함께 새 커밋의 이미지 ID가 영수증과 일치해야 한다. 이전 이미지는 롤백 검증까지 유지한다.
 
 ## GitHub 업데이트가 반영되는 흐름
 
