@@ -1,6 +1,6 @@
 # Runtime OS 보안 게이트 (2026-10-26)
 
-현재 운영 이미지에 대한 읽기 전용 점검에서 OS 패키지 취약점이 확인되어, 공식 NGINX stable `1.30.6-alpine3.24`의 검증된 digest를 고정했다. 빌드 시 `apk upgrade --no-cache`로 해당 Alpine 저장소의 최신 보안 패키지를 반영한다. digest는 기본 이미지의 식별자이며 최종 OS 패키지 집합은 빌드 시점 저장소 상태에 따라 달라진다. 최종 빌드 이미지는 Git SHA 라벨과 기존 immutable artifact로 식별한다.
+2026-12-13의 [기존 이미지 검사](https://github.com/P-GISE/academic-electronics-shop/actions/runs/49104475010)가 실패해 [공식 NGINX](https://hub.docker.com/_/nginx) stable `1.30.9-alpine3.24-slim` 태그와 다이제스트를 고정했다. 정적 파일과 상태 응답에 쓰지 않는 추가 모듈을 제외하고, 기존 CSP와 파일 접근 경계는 유지한다. 빌드 시 `apk upgrade --no-cache`로 해당 Alpine 저장소의 최신 보안 패키지를 반영한다. digest는 기본 이미지의 식별자이며 최종 OS 패키지 집합은 빌드 시점 저장소 상태에 따라 달라진다. 최종 빌드 이미지는 Git SHA 라벨과 기존 immutable artifact로 식별한다.
 
 [공식 NGINX 뉴스](https://nginx.org/)는 2026-10-14에 stable 1.30.6 보안 수정 릴리스를 공지했다. [공식 보안 권고](https://nginx.org/en/security_advisories.html)는 alias/rewrite 버퍼 오버플로, 변수 문자열 평가 버퍼 오버플로, HTTP/3 요청 본문 주입, TLS 세션 티켓 회전 시 세션 위조, AIO 사용 시 use-after-free 수정 경계를 1.30.6 이상으로 명시한다. 기능별 영향 조건은 다르므로 이 사이트에서 모든 취약점이 실제로 악용됐다는 의미는 아니다.
 
