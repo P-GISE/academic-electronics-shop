@@ -23,13 +23,17 @@ function loadCart() {
       nextElementSibling: subtotal,
       parentElement: { previousElementSibling: { firstElementChild: { firstElementChild: { checked: true } } } },
     };
-    input.parentElement = { parentElement: quantity };
-    return { input, subtotal };
+    const buttons = [1, -1].map(step => ({ dataset: { cartStep: String(step) } }));
+    input.parentElement = {
+      parentElement: quantity,
+      querySelectorAll: selector => selector === '[data-cart-step]' ? buttons : [],
+    };
+    return { input, subtotal, buttons };
   });
   const inputs = rows.map(row => row.input);
   const count = {}, total = {};
   const document = {
-    querySelectorAll: selector => ['[data-oninput]', '[data-onblur]', '.p_num'].includes(selector) ? inputs : [],
+    querySelectorAll: selector => selector === '.p_num' ? inputs : [],
     querySelector(selector) {
       if (selector === '#sum_p_num') return count;
       if (selector === '#sum_p_price') return total;
@@ -38,7 +42,9 @@ function loadCart() {
     addEventListener(name, callback) { if (name === 'DOMContentLoaded') this.ready = callback; },
   };
   const context = vm.createContext({ document });
-  for (const file of ['10-11.js', 'event-handlers.js']) vm.runInContext(read(file), context);
+  // Cart input must work even when the shared handler script is cached.
+  const src = html.match(/<script[^>]*src="\.\/([^"]+\.js)"/)[1];
+  vm.runInContext(read(src), context);
   document.ready?.();
   return { rows, count, total };
 }
@@ -88,4 +94,14 @@ test('pasting updates totals without a key event and clearing can be cancelled b
   field.onblur({ type: 'blur', target: field });
   assert.equal(String(field.value), '2');
   assert.equal(total.textContent, '합계금액: 2,676,740원');
+});
+
+test('step buttons update the associated field independently of cached shared handlers', () => {
+  const { rows, total } = loadCart();
+  rows[2].buttons[0].onclick();
+  assert.equal(String(rows[2].input.value), '2');
+  assert.equal(String(rows[0].input.value), '1');
+  assert.equal(total.textContent, '합계금액: 2,676,740원');
+  rows[2].buttons[1].onclick();
+  assert.equal(total.textContent, '합계금액: 2,410,370원');
 });

@@ -6,7 +6,7 @@
 	<title>이벤트 리스너로 장바구니 수량 변경 및 자동 합계 구하기</title>
 	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
 	<link rel="stylesheet" href="./10-11.css" />
-	<script type="text/javascript" src="./10-11.js"></script>  
+	<script type="text/javascript" src="./cart-quantities.js"></script>
   <script src="event-handlers.js" defer></script>
 </head>
 <body>
@@ -58,15 +58,15 @@
                         <div class="basketprice"><input type="hidden" name="p_price" id="p_price1" class="p_price" value="1019000">1,019,000</div>
                         <div class="num">
                             <div class="updown">
-                                <input type="text" name="p_num1" id="p_num1" size="2" maxlength="4" class="p_num" value="1" inputmode="numeric" data-oninput="changeFirstQuantity" data-onblur="changeFirstQuantity">
-                                <span data-onclick="changeFirstQuantity"><i class="fas fa-arrow-alt-circle-up up"></i></span>
-                                <span data-onclick="changeFirstQuantity"><i class="fas fa-arrow-alt-circle-down down"></i></span>
+                                <input type="text" name="p_num1" id="p_num1" size="2" maxlength="4" class="p_num" value="1" inputmode="numeric">
+                                <span data-cart-step="1"><i class="fas fa-arrow-alt-circle-up up"></i></span>
+                                <span data-cart-step="-1"><i class="fas fa-arrow-alt-circle-down down"></i></span>
                             </div>
                         </div>
                         <div class="sum">1,019,000</div>
                     </div>
                     <div class="subdiv">
-                        <div class="basketcmd"><a href="#" data-prevent-navigation class="abutton" data-onclick="deleteCartItem">삭제</a></div>
+                        <div class="basketcmd"><a href="#" data-prevent-navigation class="abutton" data-cart-delete>삭제</a></div>
                     </div>
                 </div>
 
@@ -85,15 +85,15 @@
                         <div class="basketprice"><input type="hidden" name="p_price" id="p_price2" class="p_price" value="1125000">1,125,000</div>
                         <div class="num">
                             <div class="updown">
-                                <input type="text" name="p_num2" id="p_num2" size="2" maxlength="4" class="p_num" value="1" inputmode="numeric" data-oninput="changeSecondQuantity" data-onblur="changeSecondQuantity">
-                                <span data-onclick="changeSecondQuantity"><i class="fas fa-arrow-alt-circle-up up"></i></span>
-                                <span data-onclick="changeSecondQuantity"><i class="fas fa-arrow-alt-circle-down down"></i></span>
+                                <input type="text" name="p_num2" id="p_num2" size="2" maxlength="4" class="p_num" value="1" inputmode="numeric">
+                                <span data-cart-step="1"><i class="fas fa-arrow-alt-circle-up up"></i></span>
+                                <span data-cart-step="-1"><i class="fas fa-arrow-alt-circle-down down"></i></span>
                             </div>
                         </div>
                         <div class="sum">1,125,000</div>
                     </div>
                     <div class="subdiv">
-                        <div class="basketcmd"><a href="#" data-prevent-navigation class="abutton" data-onclick="deleteCartItem">삭제</a></div>
+                        <div class="basketcmd"><a href="#" data-prevent-navigation class="abutton" data-cart-delete>삭제</a></div>
                     </div>
                 </div>
 
@@ -110,15 +110,15 @@
                         <div class="basketprice"><input type="hidden" name="p_price" id="p_price3" class="p_price" value="266370">266,370</div>
                         <div class="num">
                             <div class="updown">
-                                <input type="text" name="p_num3" id="p_num3" size="2" maxlength="4" class="p_num" value="1" inputmode="numeric" data-oninput="changeThirdQuantity" data-onblur="changeThirdQuantity">
-                                <span data-onclick="changeThirdQuantity"><i class="fas fa-arrow-alt-circle-up up"></i></span>
-                                <span data-onclick="changeThirdQuantity"><i class="fas fa-arrow-alt-circle-down down"></i></span>
+                                <input type="text" name="p_num3" id="p_num3" size="2" maxlength="4" class="p_num" value="1" inputmode="numeric">
+                                <span data-cart-step="1"><i class="fas fa-arrow-alt-circle-up up"></i></span>
+                                <span data-cart-step="-1"><i class="fas fa-arrow-alt-circle-down down"></i></span>
                             </div>
                         </div>
                         <div class="sum">266,370</div>
                     </div>
                     <div class="subdiv">
-                        <div class="basketcmd"><a href="#" data-prevent-navigation class="abutton" data-onclick="deleteCartItem">삭제</a></div>
+                        <div class="basketcmd"><a href="#" data-prevent-navigation class="abutton" data-cart-delete>삭제</a></div>
                     </div>
                 </div>
 
