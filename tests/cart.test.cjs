@@ -13,7 +13,7 @@ function loadCart() {
     let saved = tag.match(/value="(\d+)"/)[1];
     const input = {
       value: saved,
-      getAttribute(name) { return name === 'value' ? saved : tag.match(/data-onkeyup="(\w+)"/)[1]; },
+      getAttribute(name) { return name === 'value' ? saved : tag.match(new RegExp(name + '="(\\w+)"'))[1]; },
       setAttribute(name, value) { assert.equal(name, 'value'); saved = String(value); },
       classList: { contains: () => false },
     };
@@ -29,7 +29,7 @@ function loadCart() {
   const inputs = rows.map(row => row.input);
   const count = {}, total = {};
   const document = {
-    querySelectorAll: selector => ['[data-onkeyup]', '.p_num'].includes(selector) ? inputs : [],
+    querySelectorAll: selector => ['[data-oninput]', '[data-onblur]', '.p_num'].includes(selector) ? inputs : [],
     querySelector(selector) {
       if (selector === '#sum_p_num') return count;
       if (selector === '#sum_p_price') return total;
@@ -53,7 +53,7 @@ test('typing in row three only changes its own subtotal, without a global event'
   const { rows, count, total } = loadCart();
   const third = rows[2].input;
   third.value = '2';
-  third.onkeyup({ target: third, currentTarget: third });
+  third.oninput({ type: 'input', target: third, currentTarget: third });
   assert.equal(rows[0].input.value, '1');
   assert.equal(rows[0].subtotal.textContent, undefined);
   assert.equal(rows[2].subtotal.textContent, '532,740원');
@@ -66,9 +66,26 @@ test('invalid quantities cannot replace the last valid subtotal or produce NaN',
   const input = rows[1].input;
   for (const invalid of ['0', '100', '1.5', 'text']) {
     input.value = invalid;
-    input.onkeyup({ target: input, currentTarget: input });
+    input.oninput({ type: 'input', target: input, currentTarget: input });
     assert.equal(String(input.value), '1');
     assert.equal(count.textContent, '상품갯수: 3개');
     assert.equal(total.textContent, '합계금액: 2,410,370원');
   }
+});
+
+test('pasting updates totals without a key event and clearing can be cancelled by blur', () => {
+  const { rows, total } = loadCart();
+  const field = rows[2].input;
+  field.value = '2';
+  field.oninput({ type: 'input', target: field });
+  assert.equal(total.textContent, '합계금액: 2,676,740원');
+  field.value = '100';
+  field.oninput({ type: 'input', target: field });
+  assert.equal(String(field.value), '2');
+  field.value = '';
+  field.oninput({ type: 'input', target: field });
+  assert.equal(field.value, '');
+  field.onblur({ type: 'blur', target: field });
+  assert.equal(String(field.value), '2');
+  assert.equal(total.textContent, '합계금액: 2,676,740원');
 });

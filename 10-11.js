@@ -47,6 +47,8 @@ let basket = {
     changePNum: function (pos, event) {
         var item = document.querySelector('input[name=p_num'+pos+']');
         var p_num = parseInt(item.getAttribute('value'));
+        // Leave an empty field editable until focus moves away.
+        if (event.type === 'input' && item.value === '') return;
         const newval = event.target.classList.contains('up') ? p_num+1 : event.target.classList.contains('down') ? p_num-1 : Number(event.target.value);
         if (!Number.isInteger(newval) || newval < 1 || newval > 99) {
             item.value = p_num;
