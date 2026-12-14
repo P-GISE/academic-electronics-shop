@@ -24,7 +24,7 @@ const shopHandlers = {
   showApple: function (event) { showContent('apple') },
   showXiaomi: function (event) { showContent('xiaomi') },
 };
-for (const eventName of ['click', 'keyup', 'submit']) {
+for (const eventName of ['click', 'keyup', 'input', 'blur', 'submit']) {
   for (const element of document.querySelectorAll('[data-on' + eventName + ']')) {
     element['on' + eventName] = shopHandlers[element.getAttribute('data-on' + eventName)];
   }
