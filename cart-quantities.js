@@ -44,14 +44,16 @@ let basket = {
         document.querySelector('#sum_p_price').textContent = '합계금액: ' + this.totalPrice.formatNumber() + '원';
     },
     //개별 수량 변경
+    // Older pages can still call this entry point from the shared handler script.
     changePNum: function (pos, event) {
-        var item = document.querySelector('input[name=p_num'+pos+']');
-        var p_num = parseInt(item.getAttribute('value'));
-        // Leave an empty field editable until focus moves away.
-        if (event.type === 'input' && item.value === '') return;
-        const newval = event.target.classList.contains('up') ? p_num+1 : event.target.classList.contains('down') ? p_num-1 : Number(event.target.value);
+        const item = document.getElementById('p_num' + pos);
+        const icon = event.target.classList;
+        const step = icon.contains('up') ? 1 : icon.contains('down') ? -1 : 0;
+        this.setQuantity(item, step ? Number(item.getAttribute('value')) + step : Number(item.value));
+    },
+    setQuantity: function (item, newval) {
         if (!Number.isInteger(newval) || newval < 1 || newval > 99) {
-            item.value = p_num;
+            item.value = item.getAttribute('value');
             return false;
         }
 
@@ -71,13 +73,29 @@ let basket = {
         this.updateUI();
     },
     delItem: function (event) {
-        event.target.parentElement.parentElement.parentElement.remove();
+        event.currentTarget.closest('.row.data').remove();
         this.reCalc();
         this.updateUI();
     }
 }
 
-document.addEventListener('DOMContentLoaded', () => basket.checkItem());
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.p_num').forEach(item => {
+        item.oninput = () => {
+            if (item.value !== '') basket.setQuantity(item, Number(item.value));
+        };
+        item.onblur = () => basket.setQuantity(item, Number(item.value));
+        item.parentElement.querySelectorAll('[data-cart-step]').forEach(button => {
+            button.onclick = () => basket.setQuantity(
+                item, Number(item.getAttribute('value')) + Number(button.dataset.cartStep)
+            );
+        });
+    });
+    document.querySelectorAll('[data-cart-delete]').forEach(button => {
+        button.onclick = event => basket.delItem(event);
+    });
+    basket.checkItem();
+});
 
 // 숫자 3자리 콤마찍기
 Number.prototype.formatNumber = function(){
