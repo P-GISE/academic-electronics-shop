@@ -44,12 +44,14 @@ let basket = {
         document.querySelector('#sum_p_price').textContent = '합계금액: ' + this.totalPrice.formatNumber() + '원';
     },
     //개별 수량 변경
-    changePNum: function (pos) {
+    changePNum: function (pos, event) {
         var item = document.querySelector('input[name=p_num'+pos+']');
         var p_num = parseInt(item.getAttribute('value'));
-        var newval = event.target.classList.contains('up') ? p_num+1 : event.target.classList.contains('down') ? p_num-1 : event.target.value;
-        
-        if (parseInt(newval) < 1 || parseInt(newval) > 99) { return false; }
+        const newval = event.target.classList.contains('up') ? p_num+1 : event.target.classList.contains('down') ? p_num-1 : Number(event.target.value);
+        if (!Number.isInteger(newval) || newval < 1 || newval > 99) {
+            item.value = p_num;
+            return false;
+        }
 
         item.setAttribute('value', newval);
         item.value = newval;
@@ -66,12 +68,14 @@ let basket = {
         this.reCalc();
         this.updateUI();
     },
-    delItem: function () {
+    delItem: function (event) {
         event.target.parentElement.parentElement.parentElement.remove();
         this.reCalc();
         this.updateUI();
     }
 }
+
+document.addEventListener('DOMContentLoaded', () => basket.checkItem());
 
 // 숫자 3자리 콤마찍기
 Number.prototype.formatNumber = function(){
